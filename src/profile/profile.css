@@ -1,0 +1,236 @@
+/* Profile module: auth screen, signature pad, "My details". Classes are prefixed `pf-`. */
+
+.pf-auth {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.pf-card {
+  width: min(440px, 100%);
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.pf-card h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+.pf-card h2 {
+  margin: 20px 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.pf-tagline {
+  margin: 4px 0 20px;
+  color: var(--muted);
+}
+.pf-continue {
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+  font-weight: 600;
+}
+.pf-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pf-profile {
+  flex: 1;
+  font-weight: 500;
+}
+.pf-note {
+  margin: 20px 0 0;
+  font-size: 13px;
+}
+.pf-inline {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.pf-inline p {
+  margin: 0;
+}
+
+.pf-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pf-row > .input {
+  flex: 1;
+  min-width: 0;
+}
+.pf-field {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.pf-field > span {
+  color: var(--muted);
+}
+.pf-error {
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+.pf-error:empty {
+  display: none;
+}
+
+/* Signature pad */
+.pf-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.pf-tab {
+  padding: 8px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pf-tab[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.pf-ink {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.pf-ink label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+}
+.pf-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+/* The pad stays white in dark mode: it previews ink on paper. */
+.pf-pad {
+  display: block;
+  width: 100%;
+  height: 200px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.pf-pad-small {
+  width: min(100%, 320px);
+  height: 140px;
+}
+.pf-row > .muted {
+  flex: 1;
+  font-size: 13px;
+}
+.pf-fonts {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.pf-font {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pf-font:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.pf-font-sample {
+  font-size: 32px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-upload-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 160px;
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+/* My details */
+dialog.pf-presets-dialog {
+  width: min(720px, calc(100vw - 32px));
+}
+.pf-presets h3 {
+  margin: 20px 0 8px;
+  font-size: 14px;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.pf-wide {
+  grid-column: 1 / -1;
+}
+.pf-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pf-gallery:empty {
+  display: none;
+}
+.pf-thumb {
+  position: relative;
+  margin: 0;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.pf-thumb img {
+  display: block;
+  height: 56px;
+  max-width: 180px;
+  object-fit: contain;
+}
+.pf-thumb .btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  padding: 0 7px;
+  border-radius: 50%;
+}
+.pf-custom {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pf-left {
+  margin-right: auto;
+}

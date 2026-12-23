@@ -1,0 +1,223 @@
+/* Document view. Geometry is in PDF points; `--s` (CSS px per point) scales it. */
+.q-editor {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  outline: none;
+}
+.q-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  width: max-content;
+  min-width: 100%;
+}
+.q-page {
+  position: relative;
+  flex: none;
+  background: #fff;
+  box-shadow: var(--shadow);
+  border-radius: 2px;
+}
+.q-page > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.q-overlay {
+  position: absolute;
+  inset: 0;
+}
+.q-editor.is-placing .q-overlay {
+  cursor: crosshair;
+}
+.q-editor.is-placing .q-field,
+.q-editor.is-placing .q-placement {
+  pointer-events: none;
+}
+
+/* Detected field highlights */
+.q-field {
+  position: absolute;
+  padding: 0;
+  border: 1.5px dashed var(--accent);
+  border-radius: 3px;
+  background: var(--accent-soft);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.q-field:hover,
+.q-field:focus-visible {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  border-style: solid;
+}
+.q-field-chip {
+  position: absolute;
+  left: -1.5px;
+  bottom: 100%;
+  margin-bottom: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: 600 11px/1.4 var(--font);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.q-field.is-filled {
+  display: none;
+}
+
+/* Placements */
+.q-placement {
+  position: absolute;
+  touch-action: none;
+  cursor: move;
+  user-select: none;
+  color: #000;
+  border-radius: 2px;
+}
+.q-placement:hover {
+  outline: 1px dashed var(--accent);
+}
+.q-placement.is-selected {
+  outline: 1.5px solid var(--accent);
+  z-index: 2;
+}
+.q-placement:focus-visible {
+  outline-offset: 0;
+}
+.q-placement img,
+.q-placement svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.q-text {
+  display: block;
+  font-family: Helvetica, Arial, sans-serif;
+  white-space: pre;
+  min-width: 0.5em;
+}
+.q-text[contenteditable='plaintext-only'],
+.q-text[contenteditable='true'] {
+  cursor: text;
+  user-select: text;
+  outline: none;
+}
+.q-ghost {
+  position: absolute;
+  opacity: 0.55;
+  pointer-events: none;
+  outline: 1.5px dashed var(--accent);
+}
+.q-handle {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: nwse-resize;
+  display: none;
+}
+.q-placement.is-selected .q-handle {
+  display: block;
+}
+/* Bigger hit area for touch */
+@media (pointer: coarse) {
+  .q-handle {
+    width: 22px;
+    height: 22px;
+    right: -11px;
+    bottom: -11px;
+  }
+}
+
+/* Floating toolbar above the selected placement */
+.q-toolbar {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font: 13px/1 var(--font);
+  cursor: default;
+  white-space: nowrap;
+}
+.q-toolbar button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+.q-toolbar button:hover {
+  background: var(--surface-2);
+}
+.q-toolbar .is-danger {
+  color: var(--danger);
+}
+.q-toolbar-size {
+  align-self: center;
+  min-width: 2.5em;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Autofill review modal */
+.q-autofill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 60vh;
+  overflow: auto;
+}
+.q-autofill-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.q-autofill-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.q-autofill-value img {
+  max-height: 36px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 4px;
+}
+@media (max-width: 480px) {
+  .q-autofill-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+.q-toolbar.is-below {
+  bottom: auto;
+  top: 100%;
+  margin: 8px 0 0;
+}
+.q-toolbar[hidden] {
+  display: none;
+}
