@@ -139,7 +139,7 @@ export async function importBackup(file: File, passphrase: string): Promise<Sess
   }
   const { format, id, name, salt, iv, data } = backup;
   if (format !== BACKUP_FORMAT || !id || !name || !salt || !iv || !data) {
-    throw new Error('This is not a Quill profile backup');
+    throw new Error('This is not a quill-sign profile backup');
   }
   const record: StoredProfile = { id, name, salt, iv, data };
   const session = await unlockRecord(record, passphrase);

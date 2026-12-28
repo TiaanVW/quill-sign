@@ -145,7 +145,7 @@ export function openPresetManager(session: Session): Promise<void> {
     try {
       await save(); // the backup holds what is stored, so store the current edits first
       const url = URL.createObjectURL(await exportBackup(session));
-      h('a', { href: url, download: `quill-${draft.name}.backup.json` }).click();
+      h('a', { href: url, download: `quill-sign-${draft.name}.backup.json` }).click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (e) {
       error.textContent = e instanceof Error ? e.message : String(e);

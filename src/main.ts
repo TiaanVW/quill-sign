@@ -80,7 +80,7 @@ function header(...center: Node[]): HTMLElement {
   return h(
     'header',
     { class: 'topbar' },
-    h('div', { class: 'brand' }, h('img', { src: './favicon.svg', alt: '' }), 'Quill'),
+    h('div', { class: 'brand' }, h('img', { src: './favicon.svg', alt: '' }), 'quill-sign'),
     h('div', { class: 'topbar-center' }, ...center),
     h('div', { class: 'topbar-right' }, ...account),
   );

@@ -210,7 +210,8 @@ export function renderAuthScreen(
         h(
           'main',
           { className: 'pf-card' },
-          h('h1', null, 'Quill'),
+          h('h1', null, 'quill-sign'),
+          h('p', { className: 'pf-byline' }, 'by CloudTZ'),
           h(
             'p',
             { className: 'pf-tagline' },

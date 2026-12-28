@@ -1,15 +1,15 @@
-# Quill
+# quill-sign
 
-Free, open source document signing that runs entirely in your browser.
+Free, open source document signing that runs entirely in your browser. Released by **CloudTZ**.
 
-Drop in a PDF or image, Quill finds the blanks (signature, name, date, address, ...), offers to
+Drop in a PDF or image, quill-sign finds the blanks (signature, name, date, address, ...), offers to
 fill them from your saved details, and you download the signed result as **PDF, Word (.docx),
 PNG or JPG**. No account on anyone's server, no paywall, no upload.
 
 ## Why
 
 Signing a form should take ten seconds. Most signing tools make you create an account, upload
-your document to their cloud, and then ask for money to download it. Quill does none of that.
+your document to their cloud, and then ask for money to download it. quill-sign does none of that.
 
 ## Features
 
@@ -27,7 +27,7 @@ your document to their cloud, and then ask for money to download it. Quill does 
 
 ## Privacy
 
-Quill is a static site. There is no backend, no analytics and no network request after the
+quill-sign is a static site. There is no backend, no analytics and no network request after the
 page loads. Your documents are processed in memory; your profile never leaves your device. A
 forgotten passphrase cannot be recovered – that's the point.
 
@@ -64,10 +64,15 @@ Adding a new detectable field label is a one-line change to the keyword table in
 
 ## Disclaimer
 
-Quill places an image of your signature on a document. It does not create cryptographic
+quill-sign places an image of your signature on a document. It does not create cryptographic
 (PKI) digital signatures. That is fine for the vast majority of everyday forms; check your
 local requirements for documents that need an advanced/qualified electronic signature.
 
+## Contributors
+
+- [TiaanVW](https://github.com/TiaanVW)
+- [Zeee2000](https://github.com/Zeee2000)
+
 ## License
 
-MIT
+MIT © CloudTZ

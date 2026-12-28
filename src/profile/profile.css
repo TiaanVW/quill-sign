@@ -26,6 +26,11 @@
   letter-spacing: 0.05em;
   color: var(--muted);
 }
+.pf-byline {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
 .pf-tagline {
   margin: 4px 0 20px;
   color: var(--muted);
